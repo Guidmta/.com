@@ -3,227 +3,424 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GUIDMTA - Szerver Szabályzat</title>
+    <title>GUIDMTA Szerver Szabályzat</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --bg-color: #0f1216;
+            --card-bg: #161b22;
+            --card-border: #232a34;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-green: #2ea043;
+            --accent-red: #da3633;
+            --accent-cyan: #38bdf8;
+            --header-title: #ffffff;
         }
 
-        html {
-            scroll-behavior: smooth;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            background-color: #0b0e14;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Navigáció */
-        nav {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100%;
-            max-width: 1200px;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 25px 40px;
-            gap: 20px;
-            z-index: 10;
-        }
-
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: #28a745;
-        }
-
-        nav span {
-            color: #333a48;
-            font-weight: bold;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
         }
 
         .container {
-            width: 100%;
-            max-width: 1100px;
-            padding: 120px 20px 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
-        h1 {
-            font-size: 42px;
-            font-weight: 900;
-            color: #28a745;
-            letter-spacing: 1px;
-            margin-bottom: 30px;
+        /* Fejléc */
+        header {
             text-align: center;
-        }
-
-        /* Kártyák */
-        .card {
-            background-color: #121722;
-            border: 1px solid #1a202c;
-            border-radius: 12px;
-            padding: 30px;
-            width: 100%;
-            margin-bottom: 25px;
-            scroll-margin-top: 100px;
-        }
-
-        .card h2 {
-            font-size: 22px;
-            color: #28a745;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #1a202c;
-            padding-bottom: 10px;
-        }
-
-        .card h3 {
-            font-size: 18px;
-            color: #ffffff;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        .card p, .card li {
-            color: #a0a5b5;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
-
-        .card ul, .card ol {
-            padding-left: 20px;
-            margin-bottom: 15px;
-        }
-
-        .highlight {
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        /* Lábléc */
-        footer {
-            width: 100%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             padding: 30px 20px;
-            border-top: 1px solid #1a202c;
-            color: #a0a5b5;
-            font-size: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: bold;
+        header .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--header-title);
+            margin-top: 5px;
+        }
+
+        /* Kártyák (Lekerekített dobozok) */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .card-title {
+            color: var(--accent-cyan);
+            font-size: 1.4rem;
+            text-align: center;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 700;
+        }
+
+        /* Szabálypontok és listák */
+        .rule-group {
+            margin-bottom: 18px;
+        }
+
+        .rule-title {
+            font-weight: 700;
             color: #ffffff;
+            margin-bottom: 4px;
         }
 
-        .footer-logo img {
-            width: 25px;
-            height: auto;
+        .rule-desc {
+            color: var(--text-muted);
+            margin-left: 15px;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .rule-desc::before {
+            content: "└";
+            position: absolute;
+            left: -15px;
+            color: var(--card-border);
+        }
+
+        /* Kiemelések */
+        .tilos, .badge-red {
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        .zold, .badge-green {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .price {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Parancsok táblázat/lista */
+        .cmd-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 10px;
+        }
+
+        .cmd-item {
+            background: rgba(255,255,255,0.02);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cmd-name {
+            color: var(--accent-cyan);
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        /* Responsive nézet */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .card { padding: 15px; }
+            .cmd-list { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigáció -->
-    <nav>
-        <a href="index.html">Főoldal</a>
-        <span>|</span>
-        <a href="discord-szabalyzat.html">Discord Szabályzat</a>
-        <span>|</span>
-        <a href="szerver-szabalyzat.html" style="color: #28a745;">Szerver Szabályzat</a>
-    </nav>
+<div class="container">
 
-    <div class="container">
-        <h1>GUIDMTA - Szerver Szabályzat</h1>
+    <!-- Fejléc -->
+    <header>
+        <div class="logo">GUIDMTA</div>
+        <h1>Szerver Szabályzat</h1>
+    </header>
 
-        <!-- Alapvető fogalmak -->
-        <div class="card">
-            <h2>Általános szabályok / fogalmak</h2>
-            <p><span class="highlight">A szerver Nyelve:</span> Hivatalos nyelve a magyar. Ezen nyelvtől eltérni csak fórumon élménykép/off topic részegben lehet.</p>
-            <p><span class="highlight">MG (MetaGaming):</span> OOC információ felhasználása IC. Pl.: Például chatboxból kiolvasott karakter név, majd szerepen belül felhasználod, pl.: feljelented.</p>
-            <p><span class="highlight">LK (Levelkill):</span> Más játékos szándékos ölése, hogy ne érje el a következő szintet.</p>
-            <p><span class="highlight">DM (DeathMatch):</span> Ok nélküli ölése, vagy bántalmazása a másiknak.</p>
-            <p><span class="highlight">RK (RevengeKill):</span> Halálod után visszamész a helyszínre és megölöd az ellenségedet.</p>
-            <p><span class="highlight">SK (SpawnKill):</span> Spawnolási ponton való ölés.</p>
-        </div>
-
-        <!-- Accountra/karakterre vonatkozó szabályok -->
-        <div class="card" id="karakter">
-            <h2>Accountra / karakterre vonatkozó szabályok</h2>
-            <p><span class="highlight">Tilos más accountja emelt szintű:</span> Nincs segítségmeléspont Vásárlás.</p>
-            <p><span class="highlight">Karakter adás és csere:</span> A karakter átadása és cseréje szigorúan tilos. Mindenki a saját maga által készített karakterrel kell, hogy játsszon.</p>
-            <p><span class="highlight">Account megosztás:</span> Egy accountot egy ember használhat csak, nem kérheted meg az öcsédet, hogy locsolja meg a farmodat.</p>
-            <p><span class="highlight">OOC kereskedelem:</span> Tilos OOC kereskedelmet minősül be, OOC "fizetni", vagy cserébe adni bármit is IC vagyonért, itemért, stb. vagy accountért. Ugyanakkor nem kell az OOC kereskedelemnek végbemennie, elég a szándék/érdeklődés is a piacon.</p>
-        </div>
-
-        <!-- PP itemekre vonatkozó szabályok -->
-        <div class="card" id="pp">
-            <h2>PP itemekre vonatkozó szabályok</h2>
-            <p><span class="highlight">Játékmenetet befolyásoló itemeket:</span> Csak abban az esetben lehet használni, ha az nem befolyásolja a többiek játékát, nem változtatja meg az RP szituációt.</p>
-            <p><span class="highlight">A halálból való feltámadás:</span> Respawn kötelező mentőkkel, vagy gyógyítás.</p>
-            <p><span class="highlight">Fikarkert:</span> Tilos széfben autókázni használni.</p>
-        </div>
-
-        <!-- Egyedi rendszámokra vonatkozó szabályok -->
-        <div class="card" id="rendszam">
-            <h2>Egyedi rendszámokra vonatkozó szabályok</h2>
-            <p><span class="highlight">A szükséges elő-RP:</span> Az alapszintű RP-t jelent, hogy legalább 20 sornak kell lennie.</p>
-            <p><span class="highlight">Tilos rendszámírás:</span> Olyan szövegek, amik sértik a közerkölcsöt, vagy rasszista kifejezések.</p>
-        </div>
-
-        <!-- Átveréssel kapcsolatos szabályok -->
-        <div class="card" id="atveres">
-            <h2>Átveréssel kapcsolatos szabályok</h2>
-            <p><span class="highlight">Tilos átverni:</span> Ember 50 000 dollár felett.</p>
-            <p><span class="highlight">PP itemek átverése:</span> Tilos bármely olyan tárggyal amivel pénzért/prémiummal vásárolható vagy PP-ből lett vásárolva, tilos átverni.</p>
-        </div>
-
-        <!-- Rendvédelemre vonatkozó szabályok -->
-        <div class="card" id="rendvedelem">
-            <h2>I Rendvédelemre vonatkozó szabályok</h2>
-            <p><span class="highlight">Tilos menteni a túszgyártást:</span> Ha a rendvédelmisek beavatkoznak szigorúan tilos.</p>
-            <p><span class="highlight">Éles fegyver használat:</span> Csak életveszély esetén engedélyezett.</p>
-        </div>
-
-        <!-- Jelenkedéssel / illegális tevékenységekkel kapcsolatos szabályok -->
-        <div class="card" id="illem">
-            <h2>Lövöldözéssel / illegális tevékenységekkel kapcsolatos szabályok</h2>
-            <p><span class="highlight">Tilos jelöletlen rendvédelmi járműre mindaddig:</span> amíg nem bizonyosodsz róla, hogy abban egy rendvédelmi személy tartózkodik.</p>
-            <p><span class="highlight">Fegyvert bárhol se lehet elhelyezni:</span> Szigorúan tilos közterületen fegyverrel rohangálni.</p>
-        </div>
-
+    <!-- Kommunikációs fogalmak -->
+    <div class="card">
+        <h2 class="card-title">Kommunikációt elősegítő szavak, fogalmak</h2>
+        <ul>
+            <li><strong>HQ:</strong> Egy adott frakció bázisa.</li>
+            <li><strong>IRL:</strong> In Real Life &gt; a valóságban.</li>
+            <li><strong>IC:</strong> In Character &gt; karakteren belüli dolgok. "T" gomb megnyomásával használható.</li>
+            <li><strong>OOC:</strong> Out Of Character &gt; karakteren kívüli dolgok. "B" gomb megnyomásával használható.</li>
+            <li><strong>PK:</strong> Panaszkönyv: Ha valaki szabályzatot sért, bizonyítékkal fórumon tehetsz panaszt.</li>
+            <li><strong>Crash:</strong> Játékhiba, a GTA San Andreas váratlan leállása.</li>
+            <li><strong>Adminisztrátor (admin):</strong> A szerver és a játékosok segítője, rendben tartója.</li>
+            <li><strong>Kick:</strong> Szerverről való kirúgás.</li>
+            <li><strong>Jail:</strong> Szabályszegésért járó börtönbüntetés.</li>
+            <li><strong>Ban:</strong> Időleges vagy végleges kitiltás a játékból.</li>
+            <li><strong>RP:</strong> Roleplay, szerepjáték (valósággal megegyező viselkedés).</li>
+            <li><strong>IG:</strong> In Game &gt; játékoson belüli történések.</li>
+            <li><strong>AFK:</strong> Away From Keyboard &gt; nincs a gépnél (max. 20 perc).</li>
+            <li><strong>CK:</strong> Characterkill, avagy kivégzés.</li>
+            <li><strong>TGF:</strong> Tagfelvétel (pl. frakciókba).</li>
+            <li><strong>RTC:</strong> Jármű újraélesztése / respawnolása.</li>
+            <li><strong>Fix:</strong> Jármű megjavítása.</li>
+            <li><strong>Get:</strong> Játékos vagy jármű teleportálása.</li>
+            <li><strong>Spawn:</strong> Leéledési pont.</li>
+            <li><strong>PP:</strong> Prémium Pont.</li>
+            <li><strong>CP:</strong> Check Point.</li>
+            <li><strong>GUID Coin:</strong> A szerver kaszinó zsetonja/valutája.</li>
+            <li><strong>Item:</strong> Tárgy a játékon belül.</li>
+            <li><strong>NonScript Frakció:</strong> Beépített rendszerrel nem rendelkező frakció.</li>
+        </ul>
     </div>
 
-    <!-- Lábléc -->
-    <footer>
-        <div class="footer-logo">
-            <img src="./logo.png" alt="GUIDMTA Logo">
-            GUIDMTA
+    <!-- Általános parancsok -->
+    <div class="card">
+        <h2 class="card-title">Általános parancsok</h2>
+        <div class="cmd-list">
+            <div class="cmd-item"><span class="cmd-name">/nearbyvehicles2</span> - Közelben lévő járművek</div>
+            <div class="cmd-item"><span class="cmd-name">/getpos</span> - Pozíció (szerver oldalon)</div>
+            <div class="cmd-item"><span class="cmd-name">/getposc</span> - Pozíció (kliens oldalon)</div>
+            <div class="cmd-item"><span class="cmd-name">/do</span> - Indirekt történések megjelenítése</div>
+            <div class="cmd-item"><span class="cmd-name">/me</span> - Szándékos cselekvések megjelenítése</div>
+            <div class="cmd-item"><span class="cmd-name">/ame</span> - Karakter vizuális leírása</div>
+            <div class="cmd-item"><span class="cmd-name">/tuneradio</span> - Rádiófrekvencia beállítása</div>
+            <div class="cmd-item"><span class="cmd-name">/r</span> - Rádió használata</div>
+            <div class="cmd-item"><span class="cmd-name">/motozas</span> - Felszerelés/pénz átvizsgálása</div>
+            <div class="cmd-item"><span class="cmd-name">/cveh</span> - Jármű ajtók kezelése</div>
+            <div class="cmd-item"><span class="cmd-name">/protect</span> - Jármű levédése</div>
+            <div class="cmd-item"><span class="cmd-name">/pay</span> - Pénz átadása</div>
+            <div class="cmd-item"><span class="cmd-name">/animpanel</span> - Animációk nyitása</div>
+            <div class="cmd-item"><span class="cmd-name">/megprobal</span> - RP próbálkozás (50-50%)</div>
+            <div class="cmd-item"><span class="cmd-name">/glue</span> - Járműre való feltapadás</div>
+            <div class="cmd-item"><span class="cmd-name">/toglazer</span> - Lézer beállítások</div>
         </div>
-        <div>A legmodernebb magyar RolePlay közösség © 2026</div>
-    </footer>
+    </div>
+
+    <!-- Általános szabályok / fogalmak -->
+    <div class="card">
+        <h2 class="card-title">Általános szabályok & Fogalmak</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title">A szerver hivatalos nyelve a magyar.</div>
+            <div class="rule-desc">Ettől eltérni csak fórumon, élménykép/off topic részlegben lehet.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">MG (MetaGaming)</div>
+            <div class="rule-desc">OOC információ felhasználása IC (pl. chatboxból kiolvasott név használata).</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">DM (DeathMatch)</div>
+            <div class="rule-desc">Ok nélküli ölés a játékban.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">RK (RevengeKill)</div>
+            <div class="rule-desc">Halál utáni bosszú. Halál után a gyilkosod nem keresheted fel!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">PG (PowerGaming)</div>
+            <div class="rule-desc">Hősködés, amit a valóságban nem mernél megtenni (pl. rátartott fegyvernél ellenkezel).</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">DB (Drive By)</div>
+            <div class="rule-desc">Emberölés járművel (ráállás a másikra).</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">SK (SpawnKill)</div>
+            <div class="rule-desc"><span class="tilos">Tilos</span> megölni azt a játékost, aki éppen egy interiorból lép ki/be, vagy épp bejelentkezett.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Force RP</div>
+            <div class="rule-desc"><span class="tilos">Tilos</span> a saját RP-det másra ráerőltetni vagy más helyett RP-zni!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">NonRP</div>
+            <div class="rule-desc">Nem RP-s cselekedet (pl. ugratás kocsival egy hegyről).</div>
+        </div>
+    </div>
+
+    <!-- Rablással kapcsolatos szabályok -->
+    <div class="card">
+        <h2 class="card-title">Rablással kapcsolatos szabályok</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title">Rablásához szükséges az előRP! (Min. 20 sor)</div>
+            <div class="rule-desc">Karakterednek alkalmasnak kell lennie az akcióra. A 20 sor nem lehet megbeszélés egy másik játékossal. <span class="tilos">Tilos</span> a bind-RP (max. 20-25 sor elég-t magadtól kell megírnod).</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Rablás esetén az áldozat felszólítása /me /do használatával kötelező.</div>
+            <div class="rule-desc">Tudnia kell a játékosnak, hogy egy rablás áldozata lett.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> a rablás utáni ölés, kivéve ha nyomós indok van rá!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> rablás után az áldozatot animba lőni/ütni vagy öngyilkosságra kényszeríteni.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> rablás közben kulcsokat elvenni (Interior, széf, autó kulcsok)!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> rablás során az iratokat elvenni!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Rablás során a maximális elvehető készpénz: <span class="price">250 000 $</span>.</div>
+            <div class="rule-desc">Ha többet ad, a maradékot vissza kell adnod és OOC tájékoztatnod kell.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> PP-s és Event itemeket elvenni!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> 4-es szint alatti (kezdő) játékost rabolni!</div>
+        </div>
+    </div>
+
+    <!-- Túszejtésre vonatkozó szabályok -->
+    <div class="card">
+        <h2 class="card-title">Túszejtésre vonatkozó szabályok</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title">Túszejtést kötelezően előRP-vel (min. 20 sor) lehet szervezni.</div>
+            <div class="rule-desc">A pénz hiánya nem minősül nyomós indoknak!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> megölni a túsztárgyalót!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Maximálisan k kérhető váltságdíj: <span class="price">1 000 000 $</span>.</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Egy frakció 48 órán belül csak egyszer tarthat túszejtést.</div>
+        </div>
+    </div>
+
+    <!-- Átveréssel kapcsolatos szabályok -->
+    <div class="card">
+        <h2 class="card-title">Átveréssel kapcsolatos szabályok</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> átverni más embereket <span class="price">50 000 $</span> érték felett!</div>
+            <div class="rule-desc">Végleges kitiltást von maga után e szabálypont megszegése!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> a fegyver százalékkal (állapottal) való átverés!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> PP és Event itemekkel való átverés!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> házzal vagy járművel való átverés!</div>
+        </div>
+    </div>
+
+    <!-- Rendvédelemre vonatkozó szabályok -->
+    <div class="card">
+        <h2 class="card-title">Rendvédelemre vonatkozó szabályok</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> megölni a túsztárgyalót!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">A rendőr csakis felszólítás után lőhet.</div>
+            <div class="rule-desc">Kivéve, ha a célpont már előbb tette azt, fegyvertelenre lőni <span class="tilos">szigorúan tilos</span>!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">Tilos</span> a rendőrt provokálni azért, hogy üldözőbe vegyen!</div>
+        </div>
+    </div>
+
+    <!-- Újonnan bekerült szabálypontok -->
+    <div class="card">
+        <h2 class="card-title">Újonnan Bekerült Szabálypontok</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title">Halálangyallal <span class="tilos">TILOS</span> menekülni, lövöldözni!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">TILOS</span> az 1v1-ben is PGI!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Indokolatlanul <span class="tilos">NEM</span> lehet nálad nagykaliber és golyóálló mellény!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">TILOS</span> legál és illegál frakcióban egyszerre benne lenni!</div>
+        </div>
+    </div>
+
+    <!-- Vadászattal kapcsolatos szabályok -->
+    <div class="card">
+        <h2 class="card-title">Vadászattal kapcsolatos szabályok</h2>
+        
+        <div class="rule-group">
+            <div class="rule-title">Vadászni csak és kizárólag <span class="zold">FEGYVERENGEDÉLLYEL</span> lehet!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title">Vadászterületen kívül <span class="tilos">TILOS</span> hordani az engedélyezett fegyvereket!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="zold">ZÖLD</span> zónában <span class="tilos">TILOS</span> a rablás!</div>
+        </div>
+
+        <div class="rule-group">
+            <div class="rule-title"><span class="tilos">TILOS</span> járművel elütni az állatokat vagy pullozarva megölni őket!</div>
+        </div>
+    </div>
+
+</div>
 
 </body>
 </html>
